@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c63">
+<title>JobShield India — Fake Job &amp; Scam Offer Detector for Freshers</title>
+<meta name="description" content="Paste a job post or recruiter message and get an explainable risk score. Built for Indian freshers targeted by fake job offers.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 90 20v30c0 25-18 38-40 45C28 88 10 75 10 50V20z' fill='%23176b87'/%3E%3Cpath d='M32 50l13 13 24-28' stroke='white' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 90 20v30c0 25-18 38-40 45C28 88 10 75 10 50V20z" fill="#fff" opacity=".18"/><path d="M50 12 83 24v26c0 21-15 32-33 38C32 82 17 71 17 50V24z" fill="#fff"/><path d="M34 50l12 12 22-26" stroke="#176b87" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>JobShield <strong>India</strong></span>
+      </div>
+      <button id="langToggle" type="button" class="lang-btn" aria-label="Switch language / भाषा बदलें">हिंदी</button>
+    </div>
+    <h1>Fake job offers target freshers.<br>Check before you reply — or pay.</h1>
+    <p class="tagline" data-i18n="tagline">Paste a job post or recruiter message. Get an explainable risk score before you reply — or pay.</p>
+    <ul class="hero-points">
+      <li>🛡️ 15 transparent risk &amp; trust signals</li>
+      <li>🇮🇳 Built for Indian fresher scams</li>
+      <li>🔒 Runs fully in your browser</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card" aria-labelledby="formHeading">
+    <h2 id="formHeading" class="sr-only">Analyse an offer</h2>
+    <div class="samples">
+      <span data-i18n="samples">Try a sample:</span>
+      <button type="button" data-sample="scam" data-i18n="sampleScam">Obvious scam</button>
+      <button type="button" data-sample="borderline" data-i18n="sampleBorder">Borderline</button>
+      <button type="button" data-sample="legit" data-i18n="sampleLegit">Legit-looking</button>
+    </div>
+
+    <label for="jobText" data-i18n="jobText">Job post / recruiter message *</label>
+    <textarea id="jobText" rows="9" placeholder="Paste the full message here — e.g. 'Congratulations, you are selected… pay registration fee…'"></textarea>
+    <p id="formError" class="error" role="alert"></p>
+
+    <div class="grid2">
+      <div>
+        <label for="company" data-i18n="company">Company name (optional)</label>
+        <input id="company" type="text" autocomplete="organization" placeholder="e.g. Nimbus Retail Technologies">
+      </div>
+      <div>
+        <label for="email" data-i18n="email">Recruiter email (optional)</label>
+        <input id="email" type="email" placeholder="e.g. hr@company.in">
+      </div>
+      <div>
+        <label for="salary" data-i18n="salary">Offered salary ₹/month (optional)</label>
+        <input id="salary" type="number" min="0" inputmode="numeric" placeholder="e.g. 32000">
+      </div>
+      <div>
+        <label for="channel" data-i18n="channel">How did they contact you?</label>
+        <select id="channel">
+          <option value="">—</option>
+          <option value="email">Email</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="telegram">Telegram</option>
+          <option value="call">Phone call</option>
+          <option value="portal">Job portal (Naukri/Indeed/etc.)</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="analyseBtn" type="button" class="primary" data-i18n="analyse">Analyse this offer</button>
+    <p class="fineprint">Rule-based heuristics, not ML and not a guarantee. Nothing you paste leaves your browser.</p>
+  </section>
+
+  <section class="card result" id="result" hidden aria-live="polite" aria-labelledby="verdict">
+    <div class="result-head">
+      <div class="gauge" role="img" aria-label="Risk score gauge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="gauge-bg"></circle>
+          <circle cx="60" cy="60" r="52" class="gauge-arc" id="gaugeArc"></circle>
+        </svg>
+        <div class="gauge-center"><span id="scoreNum">0</span><small id="scoreLabel">Risk score / 100</small></div>
+      </div>
+      <div>
+        <h2 id="verdict">—</h2>
+        <p class="muted">Every point below is explained. No black box.</p>
+        <button id="copyReport" type="button" class="secondary" data-i18n="copy">Copy shareable report</button>
+      </div>
+    </div>
+
+    <h3 data-i18n="signals">Signals found</h3>
+    <ul id="signals" class="signals"></ul>
+
+    <h3 data-i18n="checklist">Verification checklist</h3>
+    <ul id="checklist" class="checklist"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="historyHeading">
+    <div class="history-head">
+      <h2 id="historyHeading" data-i18n="history">Past checks</h2>
+      <button id="clearHistory" type="button" class="ghost" data-i18n="clear">Clear history</button>
+    </div>
+    <ul id="historyList" class="history"></ul>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Built by <a href="https://github.com/sanyamkaushiik-stack" target="_blank" rel="noopener">Sanyam Kaushik</a> ·
+     <a href="https://www.linkedin.com/in/sanyam-kaushik-93a878269" target="_blank" rel="noopener">LinkedIn</a> · <a href="privacy.html">Privacy Policy</a></p>
+  <p class="muted">If you have already paid a scammer: call <strong>1930</strong> and report at
+     <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> immediately.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

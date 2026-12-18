@@ -1,0 +1,1 @@
+{"android":{"allowMixedContent":false},"appId":"com.sanyamkaushik.jobshield","appName":"JobShield India","backgroundColor":"#0f4c63","plugins":{"SplashScreen":{"androidScaleType":"CENTER_CROP","androidSplashResourceName":"splash","backgroundColor":"#0f4c63","launchAutoHide":true,"launchShowDuration":1200,"showSpinner":false}},"server":{"androidScheme":"https"},"webDir":"www"}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JobShield India</string>
+    <string name="title_activity_main">JobShield India</string>
+    <string name="package_name">com.sanyamkaushik.jobshield</string>
+    <string name="custom_url_scheme">com.sanyamkaushik.jobshield</string>
+</resources>
